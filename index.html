@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JIP Reviewer Registration</title>
+  <meta charset="UTF-8">
+  <meta name="description" content="JIP Reviewer Registration — Jurnal Ilmiah Peuradeun">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="brand-block">
+        <img id="journalLogo" class="journal-logo" alt="Jurnal Ilmiah Peuradeun logo">
+        <div>
+          <p class="eyebrow">Jurnal Ilmiah Peuradeun</p>
+          <h1>Reviewer Registration</h1>
+          <p class="header-subtitle">Prospective Reviewer Application</p>
+        </div>
+      </div>
+      <div class="secure-note"><span aria-hidden="true">●</span> Secure Registration</div>
+    </header>
+
+    <main class="main-content">
+      <section id="formView">
+        <div class="intro-card">
+          <div>
+            <span class="section-kicker">Reviewer Community</span>
+            <h2>Join our international peer-review network</h2>
+            <p>Complete this application to be considered as a reviewer for Jurnal Ilmiah Peuradeun. The editorial team will verify your academic profiles and OJS account before approval.</p>
+          </div>
+          <a id="ojsHeaderLink" class="outline-link" href="#" target="_blank" rel="noopener noreferrer">Register on JIP OJS</a>
+        </div>
+
+        <nav class="progress-navigation" aria-label="Registration progress">
+          <button type="button" class="progress-step active" data-step="1"><span>1</span><small>Information</small></button>
+          <button type="button" class="progress-step" data-step="2"><span>2</span><small>Identity</small></button>
+          <button type="button" class="progress-step" data-step="3"><span>3</span><small>Academic</small></button>
+          <button type="button" class="progress-step" data-step="4"><span>4</span><small>OJS & CV</small></button>
+          <button type="button" class="progress-step" data-step="5"><span>5</span><small>Consent</small></button>
+          <button type="button" class="progress-step" data-step="6"><span>6</span><small>Review</small></button>
+        </nav>
+
+        <div id="submissionConnectionNotice" class="submission-notice hidden" role="alert"></div>
+        <form id="reviewerRegistrationForm" novalidate autocomplete="on">
+          <input type="text" id="website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <section class="form-step active" data-step-panel="1">
+            <div class="step-heading"><span>Step 1 of 6</span><h2>Important Information</h2><p>Please read these requirements before continuing.</p></div>
+            <div class="information-grid">
+              <article class="information-card"><strong>Academic expertise</strong><p>Applicants should have demonstrable expertise and relevant scholarly publications in their field.</p></article>
+              <article class="information-card"><strong>Ethical peer review</strong><p>Reviewers must maintain confidentiality, declare conflicts of interest, and provide objective reviews.</p></article>
+              <article class="information-card"><strong>OJS account required</strong><p>You must register on the JIP OJS website before submitting this application.</p></article>
+              <article class="information-card"><strong>Same email address</strong><p>The email entered here must be identical to the email registered in your OJS account.</p></article>
+            </div>
+            <div class="ojs-requirement">
+              <div><h3>Register on JIP OJS first</h3><p>Create your OJS account, select the Reviewer role where available, then return to this form.</p></div>
+              <a id="ojsRequirementLink" class="primary-link" href="#" target="_blank" rel="noopener noreferrer">Open OJS Registration</a>
+            </div>
+            <label class="check-card"><input type="checkbox" id="ojsRegistered" required><span>I confirm that I have registered an account on the JIP OJS website.</span></label>
+          </section>
+
+          <section class="form-step" data-step-panel="2">
+            <div class="step-heading"><span>Step 2 of 6</span><h2>Identity and Contact</h2><p>Enter your professional identity and current contact information.</p></div>
+            <div class="field-grid">
+              <label class="field full"><span>Full Name<b>*</b></span><input id="fullName" type="text" maxlength="150" placeholder="Enter your full name without academic titles" required></label>
+              <label class="field"><span>Email<b>*</b></span><input id="email" type="email" maxlength="200" placeholder="Use the same email as your OJS account" required></label>
+              <label class="field"><span>Phone Number/WhatsApp<b>*</b></span><input id="phoneNumber" type="tel" maxlength="50" placeholder="Include international country code" required></label>
+              <label class="field full"><span>Affiliation<b>*</b></span><input id="affiliation" type="text" maxlength="250" placeholder="University or institution" required></label>
+              <label class="field"><span>Country<b>*</b></span><input id="country" type="text" maxlength="100" placeholder="Country" oninput="updateSintaRequirement_()" required></label>
+              <label class="field"><span>OJS Email Confirmation<b>*</b></span><span class="checkbox-inline"><input id="sameOjsEmail" type="checkbox" required> This email is the same as my OJS account email.</span></label>
+              <div class="field full"><h3>Bank Account and Tax Information</h3><small>Required for honorarium payment and tax administration. Enter your account and tax numbers exactly as issued, including any leading zeros.</small></div>
+              <label class="field"><span>Bank Name<b>*</b></span><input id="bankName" type="text" maxlength="150" placeholder="Enter your bank name" required></label>
+              <label class="field"><span>Account Number<b>*</b></span><input id="accountNumber" type="text" maxlength="100" placeholder="Enter your bank account number" required></label>
+              <label class="field"><span>Account Holder Name<b>*</b></span><input id="accountHolderName" type="text" maxlength="150" placeholder="Name as shown on your bank account" required></label>
+              <label class="field"><span>NPWP / Tax Identification Number (TIN)<b>*</b></span><input id="taxId" type="text" maxlength="100" placeholder="NPWP or tax identification number in your country" required></label>
+            </div>
+          </section>
+
+          <section class="form-step" data-step-panel="3">
+            <div class="step-heading"><span>Step 3 of 6</span><h2>Academic Profiles and Expertise</h2><p>These identifiers help the editorial team verify your scholarly record.</p></div>
+            <div class="field-grid">
+              <label class="field"><span>ORCID ID Url:<b>*</b></span><input id="orcid" type="url" maxlength="500" placeholder="https://orcid.org/0000-0000-0000-0000" required></label>
+              <label class="field"><span>Scopus ID Url:<b>*</b></span><input id="scopusId" type="url" maxlength="500" placeholder="https://www.scopus.com/authid/detail.uri?authorId=..." required></label>
+              <label class="field"><span>Web of Science ResearcherID Url:</span><input id="wosResearcherId" type="url" maxlength="500" placeholder="Optional official profile URL"></label>
+              <label class="field"><span>SINTA ID<b id="sintaRequiredMark" class="hidden">*</b></span><input id="sintaId" type="text" maxlength="80" placeholder="Required for applicants from Indonesia"></label>
+              <label class="field"><span>Google Scholar Url:<b>*</b></span><input id="googleScholarUrl" type="url" maxlength="500" placeholder="https://scholar.google.com/..." required></label>
+              <label class="field"><span>RG Profile Url:</span><input id="rgProfileUrl" type="url" maxlength="500" placeholder="https://www.researchgate.net/profile/..."></label>
+              <label class="field full"><span>Areas of Expertise<b>*</b></span><textarea id="expertise" rows="4" maxlength="1000" placeholder="Separate multiple areas with semicolons (;)" required></textarea><small>Example: Educational Policy; Islamic Education; Sociology of Education</small></label>
+            </div>
+          </section>
+
+          <section class="form-step" data-step-panel="4">
+            <div class="step-heading"><span>Step 4 of 6</span><h2>OJS Account and Curriculum Vitae</h2><p>Your OJS username and CV will be verified by the editorial team.</p></div>
+            <div class="field-grid">
+              <label class="field full"><span>OJS Username<b>*</b></span><input id="ojsUsername" type="text" maxlength="100" placeholder="Enter the username used on JIP OJS" required></label>
+              <label class="field full file-field"><span>Curriculum Vitae<b>*</b></span><input id="cvFile" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required><div id="cvFileSummary" class="file-summary">PDF, DOC, or DOCX — maximum 1 MB.</div></label>
+            </div>
+            <div class="privacy-note"><strong>File privacy</strong><p>Your CV will be stored privately and used only for reviewer verification and editorial administration.</p></div>
+          </section>
+
+          <section class="form-step" data-step-panel="5">
+            <div class="step-heading"><span>Step 5 of 6</span><h2>Consent and Declaration</h2><p>Both declarations are required before your application can be submitted.</p></div>
+            <article class="consent-card"><h3>Reviewer Consent</h3><p>I confirm my willingness to serve as a reviewer for Jurnal Ilmiah Peuradeun and agree to follow its peer-review policies, confidentiality requirements, ethical standards, and conflict-of-interest provisions.</p><label><input id="reviewerConsent" type="checkbox" required> I have read and agree to the <a href="https://journal.scadindependent.org/index.php/jipeuradeun/agreement" target="_blank" rel="noopener noreferrer">Reviewer Consent</a>.</label></article>
+            <article class="consent-card"><h3>Data Processing Consent</h3><p>I consent to Jurnal Ilmiah Peuradeun collecting, storing, and processing my personal and professional information for reviewer registration, verification, editorial communication, peer-review assignment, honorarium payment, tax administration, and administrative purposes.</p><label><input id="dataProcessingConsent" type="checkbox" required> I have read and agree to the Data Processing Consent.</label></article>
+            <label class="check-card final-declaration"><input type="checkbox" id="truthDeclaration" required><span>I declare that the information provided in this application is accurate and complete.</span></label>
+          </section>
+
+          <section class="form-step" data-step-panel="6">
+            <div class="step-heading"><span>Step 6 of 6</span><h2>Review and Submit</h2><p>Please verify your information before submitting the application.</p></div>
+            <div id="reviewSummary" class="review-summary"></div>
+            <div class="submission-notice"><strong>After submission</strong><p>Your application will be recorded as <b>PENDING</b>. The editorial team will verify your OJS account and academic information before activation.</p></div>
+          </section>
+
+          <div class="form-navigation">
+            <button type="button" id="previousButton" class="secondary-button hidden" onclick="changeStep_(-1)">Previous</button>
+            <div class="navigation-spacer"></div>
+            <button type="button" id="continueButton" class="primary-button" onclick="changeStep_(1)">Continue</button>
+            <button type="submit" id="submitButton" class="primary-button hidden">Submit Registration</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="successView" class="success-card hidden" aria-live="polite">
+        <div class="success-icon">✓</div>
+        <span class="section-kicker">Application Received</span>
+        <h2>Thank you for registering</h2>
+        <p>Your reviewer application has been submitted to Jurnal Ilmiah Peuradeun.</p>
+        <div class="registration-code-box"><span>Registration Code</span><strong id="successRegistrationCode">-</strong></div>
+        <p class="success-detail">A confirmation has been sent to <strong id="successEmail">-</strong>. Please retain your registration code for correspondence.</p>
+        <div class="status-flow"><span>Submitted</span><i></i><span>OJS Verification</span><i></i><span>Editorial Approval</span></div>
+        <button type="button" class="primary-button another-application-button" onclick="startAnotherApplication_()">Submit Another Application</button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <strong>Jurnal Ilmiah Peuradeun</strong>
+      <span>Published by <b>SCAD Independent</b></span>
+      <em>Advancing Knowledge, Empowering Humanity</em>
+      <small>© <span id="footerYear"></span> SCAD Independent. All rights reserved.</small>
+      <small class="developer-credit">This application is developed by Tabrani ZA.</small>
+    </footer>
+  </div>
+
+  <div id="loadingOverlay" class="loading-overlay hidden"><div class="spinner"></div><p>Submitting your registration...</p></div>
+  <div id="toast" class="toast hidden" role="alert"></div>
+  <script src="./config.js"></script>
+  <script src="./github.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
